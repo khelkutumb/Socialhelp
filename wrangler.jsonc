@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "socialhelp",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    { "binding": "SOCIALHELP_ASSETS", "bucket_name": "socialhelp-assets" },
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "socialhelp-next-cache" }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": true, "persist": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "persist": true, "head_sampling_rate": 0.1 }
+  }
+}
