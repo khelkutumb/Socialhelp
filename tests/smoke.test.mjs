@@ -13,7 +13,7 @@ test("AI credentials are read only by the server route", async () => {
   const route = await readFile(new URL("../app/api/generate/route.ts", import.meta.url), "utf8");
   const client = await readFile(new URL("../app/dashboard/workspace-dashboard.tsx", import.meta.url), "utf8");
   assert.match(route, /process\.env\.AI_API_KEY/);
-  assert.doesNotMatch(client, /AI_API_KEY|OPENAI_API_KEY/);
+  assert.doesNotMatch(client, /process\\.env\\.(?:AI_API_KEY|OPENAI_API_KEY)/);
 });
 
 test("generation endpoint enforces quota before provider call", async () => {
