@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const system = language === "hi"
     ? "आप एक कुशल सोशल मीडिया कंटेंट लेखक हैं। उपयोगकर्ता के विषय और चुने गए प्लेटफ़ॉर्म के अनुसार मौलिक, स्पष्ट और उपयोगी हिंदी कंटेंट लिखें। अनावश्यक दावे या नकली आँकड़े न जोड़ें। केवल तैयार कंटेंट लौटाएँ।"
     : "You are a skilled social media content writer. Create original, useful content tailored to the selected platform and topic. Do not invent statistics or make unsupported claims. Return only the finished content.";
-  const prompt = `Platform: ${platform}\nContent type: ${toolKey}\nTone: ${tone}\nTopic/brief: ${topic}\nLanguage: ${language === "hi" ? "Hindi" : "English"}\nWrite one polished draft. Use platform-appropriate length and formatting.`;
+  const prompt = `Platform: ${platform}\nContent type: ${toolKey}\nTone: ${tone}\nBrand voice: ${brandVoice || "Not specified"}\nTopic/brief: ${topic}\nLanguage: ${language === "hi" ? "Hindi" : "English"}\nWrite one polished draft. Use platform-appropriate length and formatting.`;
 
   let content: string;
   try {
