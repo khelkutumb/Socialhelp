@@ -20,7 +20,8 @@ export async function POST(request: Request) {
   const topic = (body.topic || "").trim().slice(0, 1200);
   const tone = (body.tone || "clear and engaging").trim().slice(0, 100);
   const language = body.language === "hi" ? "hi" : "en";
-  const toolKey = (body.toolKey || "post_caption").slice(0, 80);\n  const brandVoice = (body.brandVoice || "").trim().slice(0, 600);
+  const toolKey = (body.toolKey || "post_caption").slice(0, 80);
+  const brandVoice = (body.brandVoice || "").trim().slice(0, 600);
   if (!platforms.has(platform) || topic.length < 3) return NextResponse.json({ error: "Choose a platform and enter a topic of at least 3 characters." }, { status: 400 });
 
   const { data: allowed, error: quotaError } = await supabase.rpc("consume_usage", { p_provider: process.env.AI_PROVIDER || "openai-compatible", p_tool_key: toolKey });
