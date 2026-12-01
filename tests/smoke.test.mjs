@@ -18,11 +18,11 @@ test("AI credentials are read only by the server route", async () => {
 
 test("generation endpoint enforces quota before provider call", async () => {
   const route = await readFile(new URL("../app/api/generate/route.ts", import.meta.url), "utf8");
-  assert.ok(route.indexOf('rpc("consume_usage"') < route.indexOf('fetch(`${baseUrl}/chat/completions`)'));
+  assert.ok(route.indexOf('supabase.rpc("consume_usage"') < route.indexOf('fetch(`${baseUrl}/chat/completions`,'));
 });
 
 test("database migrations enable row-level security", async () => {
-  const migration = await readFile(new URL("../supabase/migrations/20261202000000_socialhelp_core_schema.sql", import.meta.url), "utf8");
+  const migration = await readFile(new URL("../supabase/migrations/20261201203838_socialhelp_core_schema.sql", import.meta.url), "utf8");
   for (const table of ["profiles","workspaces","generated_content","content_templates","calendar_items","usage_events"]) {
     assert.match(migration, new RegExp(`alter table public\\.${table} enable row level security`, "i"));
   }
