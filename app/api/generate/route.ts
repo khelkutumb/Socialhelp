@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 type RequestBody = { platform?: string; topic?: string; tone?: string; language?: "en" | "hi"; toolKey?: string; brandVoice?: string };
+export async function GET() {
+  return NextResponse.json({ configured: Boolean(process.env.AI_API_KEY) });
+}
+
 const platforms = new Set(["instagram","facebook","x","linkedin","youtube","threads","whatsapp"]);
 
 export async function POST(request: Request) {
