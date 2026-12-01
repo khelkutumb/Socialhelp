@@ -1,0 +1,3 @@
+import type { Metadata } from "next";
+export const metadata:Metadata={title:"About Socialhelp",description:"Why Socialhelp exists and what it is built to do."};
+export default function AboutPage(){return <main className="legal-shell"><a className="brand" href="/">socialhelp<span>.</span></a><p className="eyebrow">ABOUT</p><h1>Social content, made simpler.</h1><p>Socialhelp is being built to help creators and small teams plan, draft and organise social content without juggling a collection of disconnected tools.</p><h2>Our approach</h2><p>Keep each social platform in its own workspace. Make generated content editable. Keep history and planning close at hand. Avoid integrations that are not actually connected.</p><a href="/">Back to home</a></main>;}
